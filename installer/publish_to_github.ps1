@@ -19,7 +19,7 @@ function Ensure-Command {
 
     $command = Get-Command $Name -ErrorAction SilentlyContinue
     if ($command) {
-        return $command.Source
+        return ($command | Select-Object -First 1).Source
     }
 
     $winget = Get-Command winget.exe -ErrorAction SilentlyContinue
@@ -28,7 +28,7 @@ function Ensure-Command {
     }
 
     Write-Step "Installing $Name with winget"
-    & $winget.Source install --id $WingetId --source winget --accept-source-agreements --accept-package-agreements
+    & $winget.Source install --id $WingetId --source winget --accept-source-agreements --accept-package-agreements | Out-Host
     if ($LASTEXITCODE -ne 0) {
         throw "winget could not install $Name."
     }
@@ -38,10 +38,16 @@ function Ensure-Command {
     $env:Path = @($machinePath, $userPath) -join ";"
 
     $command = Get-Command $Name -ErrorAction SilentlyContinue
+    if (-not $command -and $Name -eq "gh.exe") {
+        $knownGh = "C:\Program Files\GitHub CLI\gh.exe"
+        if (Test-Path -LiteralPath $knownGh) {
+            return $knownGh
+        }
+    }
     if (-not $command) {
         throw "$Name installed, but it is not on PATH yet. Restart PowerShell, then run this again."
     }
-    return $command.Source
+    return ($command | Select-Object -First 1).Source
 }
 
 $repo = Resolve-Path -LiteralPath $RepoRoot

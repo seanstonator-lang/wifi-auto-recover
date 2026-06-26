@@ -41,7 +41,7 @@ function Install-Python {
     Write-Step "Installing Python with winget"
     $packages = @("Python.Python.3.14", "Python.Python.3.13", "Python.Python.3.12")
     foreach ($package in $packages) {
-        & $winget.Source install --id $package --source winget --accept-source-agreements --accept-package-agreements
+        & $winget.Source install --id $package --source winget --accept-source-agreements --accept-package-agreements | Out-Host
         if ($LASTEXITCODE -eq 0) {
             break
         }
