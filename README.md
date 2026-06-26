@@ -4,6 +4,10 @@ Wi-Fi Auto Recover is a small Windows utility for people whose router or Wi-Fi c
 
 ## Easy Install
 
+The easiest option is to download `WiFiAutoRecoverSetup.ps1` from the latest release, right-click it, and choose `Run with PowerShell`.
+
+If you downloaded the source ZIP instead:
+
 1. Click the green `Code` button on GitHub.
 2. Click `Download ZIP`.
 3. Right-click the ZIP and choose `Extract All`.
@@ -48,4 +52,12 @@ If Python is already installed, you can also run:
 
 ```powershell
 py -3 .\src\wifi_auto_recover_ui.py
+```
+
+## Maintainers
+
+To rebuild the single-file setup script after editing source files:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\installer\build_setup.ps1
 ```
