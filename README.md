@@ -61,3 +61,11 @@ To rebuild the single-file setup script after editing source files:
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\installer\build_setup.ps1
 ```
+
+To publish this folder to GitHub from Windows, double-click:
+
+```text
+PUBLISH_TO_GITHUB.bat
+```
+
+It installs GitHub CLI if needed, asks you to log in, creates a public repo named `wifi-auto-recover`, pushes the code, and creates a release containing `WiFiAutoRecoverSetup.ps1`.
