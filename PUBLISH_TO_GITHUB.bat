@@ -2,7 +2,8 @@
 setlocal
 
 set "ROOT=%~dp0"
-set "PUBLISHER=%ROOT%installer\publish_to_github.ps1"
+set "ROOT=%ROOT:~0,-1%"
+set "PUBLISHER=%ROOT%\installer\publish_to_github.ps1"
 
 if not exist "%PUBLISHER%" (
     echo Could not find installer\publish_to_github.ps1.
