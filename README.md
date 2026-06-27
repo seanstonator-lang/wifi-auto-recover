@@ -4,7 +4,13 @@ Wi-Fi Auto Recover is a small Windows utility for people whose router or Wi-Fi c
 
 ## Easy Install
 
-The easiest option is to download `WiFiAutoRecoverSetup.ps1` from the latest release, right-click it, and choose `Run with PowerShell`.
+The easiest option is to download `WiFiAutoRecoverSetup.bat` from the latest release and double-click it.
+
+If Windows asks whether you trust the file, choose `More info`, then `Run anyway`.
+
+The `.bat` installer keeps the window open so you can see whether the install worked.
+
+If you prefer PowerShell, you can download `WiFiAutoRecoverSetup.ps1`, right-click it, and choose `Run with PowerShell`.
 
 If you downloaded the source ZIP instead:
 
